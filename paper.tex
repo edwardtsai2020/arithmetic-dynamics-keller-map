@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Image}{\operatorname{Im}}
+
+\title{Arithmetic and dynamical invariants of the new\
+three-dimensional Keller map}
+\author{Edward Tsai}
+\date{20 July 2026\\[2pt]\small Working preprint, version 0.1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the explicit polynomial map $F:\A^3\to\A^3$ recently announced
+as a counterexample to the Jacobian conjecture in dimension three.  Its
+fibres are organized by a binary cubic with one fixed coefficient.  Over
+every finite field $\mathbb F_q$ of odd characteristic, we determine exactly
+the number $N_k(q)$ of target points with $k$ rational preimages.  In
+characteristic different from $3$,
+\[
+ N_3=\frac{(q-1)(q^2+2)}6,\qquad
+ N_0=\frac{(q-1)(q^2+2)}3,\qquad
+ N_1=\frac{q^3+q^2-2q+2}{2};
+\]
+in characteristic $3$ the three quantities are respectively
+$q^2(q-1)/6$, $q^2(q-1)/3$, and $q^2(q+1)/2$.  Thus the limiting fibre
+statistics are $(N_0,N_1,N_3)/q^3\to(1/3,1/2,1/6)$, the fixed-point
+statistics of $S_3$.
+
+We also determine the degree growth of every iterate.  For the announced
+ordering of the coordinates, the component-degree vector is
+\[
+ \deg(F^n)=M^{n-1}(7,6,4)^{\mathsf T},\qquad
+ M=\begin{pmatrix}3&3&1\\3&2&1\\3&0&1\end{pmatrix},
+\]
+and the first dynamical degree is $3+\sqrt{10}$.  For the determinant-one
+post-normalization $G=(F_3/2,F_2,F_1)$, the corresponding dynamical degree
+is $5$.  The difference records that dynamical degree is a conjugacy
+invariant, not an invariant of independent source and target coordinate
+changes.  All identities are exact and are accompanied by a reproducible
+verification script.
+\end{abstract}
+
+\section{Introduction}
+
+Put $u=1+xy$ and consider the integer-coefficient polynomial map
+$F=(A,B,C):\A^3\to\A^3$ given by
+\begin{equation}\label{eq:map}
+\begin{aligned}
+A&=u^3z+y^2u(4+3xy),\\
+B&=y+3xu^2z+3xy^2(4+3xy),\\
+C&=2x-3x^2y-x^3z.
+\end{aligned}
+\end{equation}
+A direct determinant calculation gives
+\[
+ \det JF=-2,
+\]
+and the three distinct points
+\[
+ (0,0,-1/4),\qquad (1,-3/2,13/2),\qquad
+ (-1,3/2,13/2)
+\]
+all map to $(-1/4,0,0)$.  Thus over every field of characteristic zero
+the map is Keller and noninjective.  The example was publicly announced by
+Alp\"oge on 19--20 July 2026, with discovery credit to Fable
+\cite{Alpoge}; independent derivations and structural analyses appeared
+immediately afterward \cite{Gallagher,Lou,Zhang,MOgalois,MOconstruction}.
+
+The purpose of this note is deliberately narrow.  We use the already-public
+binary-cubic description of the fibres as a gateway to two calculations not
+contained in those initial analyses:
+\begin{enumerate}
+\item the complete rational fibre enumerator over every finite field of odd
+characteristic, including the exceptional formulas in characteristic $3$;
+and
+\item the exact degree sequence of every iterate, for both the announced
+coordinate ordering and a natural determinant-one post-normalization.
+\end{enumerate}
+
+The arithmetic result is an exact finite-field realization of the
+factorization statistics suggested by the generic $S_3$ monodromy.  The
+dynamical result exhibits two elementary invariant max-plus chambers, so no
+asymptotic approximation or generic-cancellation assumption is required.
+The standard existence and birational invariance theory for dynamical
+degrees may be found in \cite{DinhSibony}; the compactification viewpoint is
+developed in dimension two in \cite{FavreJonsson}.
+
+The map has good reduction as an \emph{\'etale} polynomial map in every odd
+characteristic, because its Jacobian determinant remains $-2$.  In
+characteristic $2$ the Keller condition disappears.  This is the only
+characteristic excluded from the arithmetic theorem.
+
+\section{The binary-cubic gateway}
+
+For target coordinates $(a,b,c)$ define the binary cubic
+\begin{equation}\label{eq:binary-cubic}
+ H_{a,b,c}(R,T)=2aR^3-bR^2T+2RT^2-cT^3.
+\end{equation}
+Its discriminant is
+\begin{equation}\label{eq:discriminant}
+ \Disc(H_{a,b,c})=-4J(a,b,c),
+ \qquad
+ J=27a^2c^2-18abc+b^3c+16a-b^2.
+\end{equation}
+This cubic and the associated $S_3$ monodromy and discriminant surface were
+already identified in the same-day public analyses cited above.  We recall
+the precise root--fibre correspondence needed for counting.
+
+\begin{proposition}[Simple-root correspondence]\label{prop:gateway}
+Let $k$ be a field of characteristic different from $2$.  For every
+$(a,b,c)\in k^3$, the $k$-rational points of the fibre $F^{-1}(a,b,c)$ are
+in canonical bijection with the simple $k$-rational projective roots of
+$H_{a,b,c}$ in $\Pj^1(k)$.
+\end{proposition}
+
+\begin{proof}
+For an input $(x,y,z)$ set $u=1+xy$.  Substitution in
+\eqref{eq:map} gives the polynomial identities
+\begin{equation}\label{eq:root-identities}
+ 2Ax^3-Bx^2u+2xu^2-Cu^3=0,
+ \qquad
+ 3Ax^2-Bxu+u^2=u.
+\end{equation}
+The first identity says that $[R:T]=[x:u]$ is a projective root of
+$H_{A,B,C}$.  If $u\ne0$, write $r=x/u$.  Then the second identity is
+\[
+ \frac12\frac{d}{dr}H_{A,B,C}(r,1)
+ =3Ar^2-Br+1=\frac1u\ne0,
+\]
+so the root is simple.  If $u=0$, then $xy=-1$ and
+$B=-2y=2/x\ne0$.  The derivative at the root $[1:0]$ is $-B$, so that root
+is simple as well.
+
+Conversely, let $[R:T]$ be a simple rational root.  First suppose it is the
+finite root $r=R/T$ and put
+\[
+ s=3ar^2-br+1.
+\]
+Simplicity means $s\ne0$.  If $r\ne0$, the unique inverse point is
+\begin{equation}\label{eq:inverse-chart}
+ x=\frac r s,\qquad
+ y=\frac{1-s}{r},\qquad
+ z=as^3-s(s+3)y^2.
+\end{equation}
+Indeed, the definitions of $s$ and of the root imply
+\[
+ b=\frac{1-s}{r}+3ra,\qquad
+ c=r(1+s)-r^3a,
+\]
+and direct substitution in \eqref{eq:map} gives $(A,B,C)=(a,b,c)$.
+If $r=0$, the root equation gives $c=0$, and its unique inverse point is
+\[
+ (x,y,z)=(0,b,a-4b^2).
+\]
+Finally, a root at infinity forces $a=0$, and simplicity forces $b\ne0$.
+Its unique inverse point is obtained by setting
+\[
+ x=\frac2b,\qquad y=-\frac b2,\qquad
+ z=\frac{5x-c}{x^3}.
+\]
+These three inverse charts prove both surjectivity and uniqueness of the
+correspondence.
+\end{proof}
+
+\begin{remark}
+Multiple roots of the binary cubic do not represent ramification points of
+$F$; they represent would-be inverse points that have escaped to infinity.
+This is why a polynomial map with constant nonzero Jacobian can have a
+nonconstant fibre cardinality.
+\end{remark}
+
+\section{Exact finite-field fibre distributions}
+
+Let $q$ be an odd prime power.  For $k\in\{0,1,3\}$ write
+\[
+ N_k(q)=\#\{(a,b,c)\in\Fq^3:
+             \#F^{-1}(a,b,c)(\Fq)=k\}.
+\]
+
+\begin{theorem}[Rational fibre enumerator]\label{thm:fiber-count}
+There are no rational fibres of size other than $0$, $1$, or $3$.
+If $\operatorname{char}\Fq\ne3$, then
+\begin{equation}\label{eq:counts-generic}
+\boxed{
+\begin{aligned}
+N_3(q)&=\frac{(q-1)(q^2+2)}6,\\
+N_0(q)&=\frac{(q-1)(q^2+2)}3,\\
+N_1(q)&=\frac{q^3+q^2-2q+2}{2}.
+\end{aligned}}
+\end{equation}
+If $\operatorname{char}\Fq=3$, then
+\begin{equation}\label{eq:counts-char3}
+\boxed{
+N_3(q)=\frac{q^2(q-1)}6,\qquad
+N_0(q)=\frac{q^2(q-1)}3,\qquad
+N_1(q)=\frac{q^2(q+1)}2.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:gateway}, fibre size is the number of simple
+rational projective roots of $H_{a,b,c}$.  A cubic has $0$, $1$, or $3$
+such roots, but never exactly $2$.
+
+A target has three preimages precisely when its cubic has three distinct
+rational projective roots.  Each three-element subset of $\Pj^1(\Fq)$
+determines a binary cubic up to nonzero scalar.  It can be scaled uniquely
+to the form \eqref{eq:binary-cubic} exactly when its $RT^2$ coefficient is
+nonzero.  We therefore count the three-element subsets for which that
+coefficient vanishes.
+
+If the subset contains infinity and two finite roots $r,s$, its cubic is
+proportional to
+\[
+ T(R-rT)(R-sT),
+\]
+whose $RT^2$ coefficient vanishes exactly when $r+s=0$.  There are
+$(q-1)/2$ such unordered pairs.
+
+For three distinct finite roots $r,s,t$, the bad condition is
+\begin{equation}\label{eq:sigma2zero}
+ rs+rt+st=0.
+\end{equation}
+Choose the ordered pair $(r,s)$.  Distinctness and the impossibility of
+$r+s=0$ leave $(q-1)^2$ pairs, and then
+\[
+ t=-\frac{rs}{r+s}
+\]
+is forced.  If the characteristic is not $3$, the condition $t=r$ occurs
+when either $r=0$ or $r=-2s$, and $t=s$ occurs symmetrically.  These four
+disjoint coincidence families each have $q-1$ elements.  Hence the number
+of ordered distinct solutions of \eqref{eq:sigma2zero} is
+$(q-1)(q-5)$, and the number of unordered solutions is
+$(q-1)(q-5)/6$.  Including the subsets containing infinity, the total number
+of bad subsets is
+\[
+ \frac{(q-1)(q-5)}6+\frac{q-1}{2}
+ =\frac{(q-1)(q-2)}6.
+\]
+Subtracting from $\binom{q+1}{3}$ gives
+\[
+ N_3(q)=\binom{q+1}{3}-\frac{(q-1)(q-2)}6
+ =\frac{(q-1)(q^2+2)}6.
+\]
+
+In characteristic $3$, the alternatives $r=-2s$ and $s=-2r$ are precisely
+the already-excluded equality $r=s$.  Only the families $r=0$ and $s=0$
+remain, so the affine bad count becomes $(q-1)(q-3)/6$.  The total bad
+count is then
+\[
+ \frac{(q-1)(q-3)}6+\frac{q-1}{2}
+ =\frac{q(q-1)}6,
+\]
+and
+\[
+ N_3(q)=\binom{q+1}{3}-\frac{q(q-1)}6
+ =\frac{q^2(q-1)}6.
+\]
+
+It remains to recover $N_0$ and $N_1$.  Counting target points and domain
+points gives
+\[
+ N_0+N_1+N_3=q^3,
+ \qquad
+ N_1+3N_3=q^3.
+\]
+Consequently $N_0=2N_3$, and substitution gives all the displayed
+formulas.
+\end{proof}
+
+\begin{corollary}[Value-set size and limiting statistics]
+If $\operatorname{char}\Fq\ne2,3$, then
+\[
+ \#F(\Fq^3)=N_1(q)+N_3(q)
+ =\frac{2q^3+q^2-2q+2}{3}.
+\]
+In characteristic $3$,
+\[
+ \#F(\Fq^3)=\frac{q^2(2q+1)}3.
+\]
+In either case,
+\[
+ \frac1{q^3}(N_0,N_1,N_3)\longrightarrow
+ \left(\frac13,\frac12,\frac16\right).
+\]
+These are the proportions of elements of $S_3$ having respectively
+$0$, $1$, and $3$ fixed points in its natural permutation action.
+\end{corollary}
+
+The count can be refined by factorization type.  This also isolates the
+small correction supported on the discriminant surface.
+
+\begin{corollary}[Factorization stratification]\label{cor:factorization}
+For odd $q$ with $\operatorname{char}\Fq\ne3$, the target cubics have the
+following distribution.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Factorization type in $\Pj^1(\Fq)$ & Number of targets \\
+\midrule
+three distinct rational roots & $(q-1)(q^2+2)/6$ \\
+one rational root and an irreducible quadratic & $q^2(q-1)/2$ \\
+one double root and one simple root & $q^2-q+1$ \\
+irreducible cubic & $(q-1)(q^2-1)/3$ \\
+one triple root & $q-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In characteristic $3$, the five corresponding counts are
+\[
+ \frac{q^2(q-1)}6,\qquad
+ \frac{q^2(q-1)}2,\qquad
+ q^2,\qquad
+ \frac{q^2(q-1)}3,\qquad
+ 0.
+\]
+\end{corollary}
+
+\begin{proof}
+The discriminant surface $J=0$ has the polynomial normalization
+\[
+ (w,c)\longmapsto
+ (a,b,c)=(w^2-cw^3,\ 4w-3cw^2,\ c).
+\]
+It is bijective on rational points in odd characteristic.  When the
+characteristic is not $3$ and $c=0$, one recovers $w=b/4$, while
+$J=0$ then forces $a=w^2$.  When $c\ne0$, bijectivity follows from the
+cusp coordinates
+\[
+ X=4-3bc=(2-3cw)^2,
+ \qquad
+ Y=27ac^2+8-9bc=(2-3cw)^3;
+\]
+the map $t\mapsto(t^2,t^3)$ is a bijection onto
+$Y^2=X^3$ on rational points, after which $w=(2-t)/(3c)$.  In
+characteristic $3$, one simply recovers
+$w=b$.  Hence $J=0$ has $q^2$ rational points.
+
+If the characteristic is not $3$, a triple-root cubic with fixed nonzero
+$RT^2$ coefficient is determined by a nonzero finite root, giving $q-1$
+targets.  In characteristic $3$, cubes of linear forms have zero $RT^2$
+coefficient, so no triple root occurs.  Subtracting these counts from the
+discriminant count gives the double-plus-simple row.  The remaining rows
+follow from Theorem~\ref{thm:fiber-count}: the squarefree $1+2$ type and
+the double-plus-simple type contribute to $N_1$, while irreducible and
+triple-root cubics contribute to $N_0$.
+\end{proof}
+
+\section{Exact degree growth}
+
+We now work over $\mathbb C$ and regard $F$ as a polynomial self-map by
+identifying its ordered target coordinates $(A,B,C)$ with the ordered source
+coordinates $(x,y,z)$.  For $n\ge1$, write
+\[
+ (\alpha_n,\beta_n,\gamma_n)
+ =\bigl(\deg (F^n)_1,\deg (F^n)_2,\deg (F^n)_3\bigr).
+\]
+
+\begin{theorem}[Degree recurrence for the announced ordering]
+For every $n\ge1$,
+\begin{equation}\label{eq:matrix-recurrence-F}
+ \begin{pmatrix}\alpha_n\\\beta_n\\\gamma_n\end{pmatrix}
+ =
+ \begin{pmatrix}3&3&1\\3&2&1\\3&0&1\end{pmatrix}^{n-1}
+ \begin{pmatrix}7\\6\\4\end{pmatrix}.
+\end{equation}
+Each component sequence $d_n$ satisfies
+\begin{equation}\label{eq:scalar-recurrence-F}
+ d_{n+2}=6d_{n+1}+d_n\qquad(n\ge1).
+\end{equation}
+In particular,
+\[
+ \delta_1(F)=\lim_{n\to\infty}\deg(F^n)^{1/n}=3+\sqrt{10}.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose an iterate has component degrees $(\alpha,\beta,\gamma)$ and each
+component has a unique top homogeneous monomial.  Tropicalizing
+\eqref{eq:map} gives
+\begin{align*}
+\alpha'&=\max(3\alpha+3\beta+\gamma,\ 2\alpha+4\beta),\\
+\beta'&=\max(3\alpha+2\beta+\gamma,\ 2\alpha+3\beta),\\
+\gamma'&=\max(3\alpha+\gamma,\ 2\alpha+\beta).
+\end{align*}
+The difference between the first and second candidate in all three lines is
+\[
+ h=\alpha-\beta+\gamma.
+\]
+For $F$ itself, the component degrees are $(7,6,4)$, so $h=5>0$, and the
+unique top monomials are
+\[
+ x^3y^3z,\qquad 3x^3y^2z,
+ \qquad -x^3z.
+\]
+Thus the first branch is strictly dominant.  On this branch the degree
+vector is multiplied by
+\[
+ M=\begin{pmatrix}3&3&1\\3&2&1\\3&0&1\end{pmatrix},
+\]
+and the new chamber functional is
+\[
+ h'=\alpha'-\beta'+\gamma'=3\alpha+\beta+\gamma>0.
+\]
+The chamber is therefore invariant.  Moreover, composing the three unique
+top monomials produces a unique top monomial at the next stage, so there is
+no possible leading-term cancellation.  Induction proves
+\eqref{eq:matrix-recurrence-F}.
+
+The characteristic polynomial of $M$ is
+$t(t^2-6t-1)$.  Directly,
+\[
+ M^2(7,6,4)^{\mathsf T}
+ =6M(7,6,4)^{\mathsf T}+(7,6,4)^{\mathsf T},
+\]
+and multiplying this identity by powers of $M$ proves
+\eqref{eq:scalar-recurrence-F}.  Finally $\alpha_n$ is always the largest
+component degree, since on the invariant branch
+$\alpha'-\beta'=\beta$ and $\beta'-\gamma'=2\beta$.  The dominant root of
+$t^2-6t-1$ is
+$3+\sqrt{10}$.
+\end{proof}
+
+The first five component-degree vectors are
+\begin{equation}\label{eq:F-orbit}
+\begin{split}
+ &(7,6,4),\quad (43,37,25),\quad (265,228,154),\\
+ &(1633,1405,949),\quad (10063,8658,5848).
+\end{split}
+\end{equation}
+
+There is a second natural self-map associated with the same Keller
+correspondence.  Let
+\[
+ L(a,b,c)=(c/2,b,a),\qquad G=L\circ F=(C/2,B,A).
+\]
+Since $\det L=-1/2$, the normalized map satisfies $\det JG=1$.
+
+\begin{theorem}[Degree recurrence for the determinant-one normalization]
+Write
+\[
+ (p_n,q_n,r_n)
+ =\bigl(\deg(G^n)_1,\deg(G^n)_2,\deg(G^n)_3\bigr).
+\]
+Then
+\begin{equation}\label{eq:matrix-recurrence-G}
+ \begin{pmatrix}p_n\\q_n\\r_n\end{pmatrix}
+ =
+ \begin{pmatrix}3&0&1\\3&2&1\\3&3&1\end{pmatrix}^{n-1}
+ \begin{pmatrix}4\\6\\7\end{pmatrix},
+\end{equation}
+and explicitly
+\begin{equation}\label{eq:closed-G}
+ p_n=\frac{15\cdot5^{n-1}+1}{4},\qquad
+ q_n=\frac{25\cdot5^{n-1}-1}{4},\qquad
+ r_n=\frac{15\cdot5^{n-1}-1}{2}.
+\end{equation}
+Consequently $\delta_1(G)=5$.
+\end{theorem}
+
+\begin{proof}
+The unique leading monomials of $G$ occur in the order
+\[
+ -\tfrac12x^3z,\qquad 3x^3y^2z,
+ \qquad x^3y^3z,
+\]
+with component degrees $(4,6,7)$.  The same chamber functional
+$p-q+r$ is positive, and the dominant degree branches give the matrix
+\[
+ N=\begin{pmatrix}3&0&1\\3&2&1\\3&3&1\end{pmatrix}.
+\]
+As before, the transformed chamber functional is $3p+q+r>0$, so induction
+proves \eqref{eq:matrix-recurrence-G} without cancellation.  The
+characteristic polynomial of $N$ is $t(t-1)(t-5)$, and solving from the
+initial vector $(4,6,7)$ gives \eqref{eq:closed-G}.  The third component is
+largest because $q'-p'=2q$ and $r'-q'=q$, hence the first dynamical degree
+is $5$.
+\end{proof}
+
+\begin{remark}[Why the two answers differ]
+The values $3+\sqrt{10}$ and $5$ are not competing invariants of a single
+rational self-map.  Dynamical degree is invariant under conjugacy
+$H\circ F\circ H^{-1}$.  Here $G=L\circ F$ is obtained only by
+post-composition.  Iteration requires an identification of target
+coordinates with source coordinates, and changing that identification can
+change degree growth.  Thus neither value should be presented as an
+invariant under ordinary left--right equivalence of polynomial maps.
+\end{remark}
+
+\section{Verification and scope}
+
+The accompanying script \texttt{verify.py} performs the following exact
+checks:
+\begin{itemize}
+\item $\det JF=-2$ and the displayed three-point collision;
+\item the two identities \eqref{eq:root-identities} and all three inverse
+charts in Proposition~\ref{prop:gateway};
+\item the component degrees of $F$, $F^2$, $G$, and $G^2$, both matrix
+characteristic polynomials, the scalar recurrences, and several subsequent
+degree vectors; and
+\item exhaustive fibre histograms over
+$\mathbb F_3,\mathbb F_5,\mathbb F_7,\mathbb F_{11},\mathbb F_{13}$, and
+$\mathbb F_{17}$.
+\end{itemize}
+The finite-field enumeration is an independent check, not the proof of
+Theorem~\ref{thm:fiber-count}; the proof applies uniformly to all odd prime
+powers.
+
+This paper does not claim novelty for the binary cubic, its discriminant,
+the generic $S_3$ monodromy, or the complex image and nonproperness set; all
+were placed in the public record in the immediate analyses
+\cite{Gallagher,Lou,Zhang,MOgalois,MOconstruction}.  The novelty claim is
+limited to the exact finite-field distributions and exact degree-growth
+calculations for this map, subject to the provisional nature of a
+same-day literature review.
+
+Natural next problems include the value distributions for the higher-degree
+families appearing in \cite{Gallagher,MOconstruction}, the arithmetic of
+iterated value sets, the second dynamical degree, and a compactification on
+which the degree matrices above arise geometrically.
+
+\paragraph{AI-assistance disclosure.}
+The author used OpenAI Codex for substantial assistance with computation,
+proof development, literature review, drafting, and verification.  AI output
+is not treated as mathematical evidence.  The author takes responsibility
+for the statements released under his name; the exact arguments above and
+the reproducible checks are the evidence for the claims.
+
+{\small
+\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Alpoge}
+L.~Alp\"oge,
+\emph{Announcement of an explicit three-dimensional counterexample to the
+Jacobian conjecture}, X post, 19--20 July 2026,
+\url{https://x.com/__alpoge__/status/2079028340955197566}.
+
+\bibitem{BassConnellWright}
+H.~Bass, E.~H. Connell, and D.~Wright,
+\emph{The Jacobian conjecture: reduction of degree and formal expansion of
+the inverse}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 287--330.
+
+\bibitem{DinhSibony}
+T.-C.~Dinh and N.~Sibony,
+\emph{Une borne sup\'erieure pour l'entropie topologique d'une application
+rationnelle}, Ann. of Math. (2) \textbf{161} (2005), 1637--1644.
+
+\bibitem{FavreJonsson}
+C.~Favre and M.~Jonsson,
+\emph{Dynamical compactifications of $\mathbb C^2$},
+Ann. of Math. (2) \textbf{173} (2011), 211--248,
+\url{https://arxiv.org/abs/0711.2770}.
+
+\bibitem{Gallagher}
+A.~Gallagher,
+\emph{An infinite family of counterexamples to the Jacobian Conjecture in
+dimension three: every generic fiber degree $n\ge3$ occurs}, working
+preprint, 20 July 2026,
+\url{https://jacobianfun.org/paper/Gallagher2026_JC.pdf}.
+
+\bibitem{Keller}
+O.-H.~Keller,
+\emph{Ganze Cremona-Transformationen},
+Monatsh. Math. Phys. \textbf{47} (1939), 299--306.
+
+\bibitem{Lou}
+A.~Lou,
+\emph{Deriving an explicit polynomial counterexample to the Jacobian
+Conjecture: a reproducible cubic-factor and resultant construction},
+working note, 20 July 2026,
+\url{https://aaronlou.com/jacobian_counterexample_derivation.pdf}.
+
+\bibitem{MOgalois}
+Dorky (pseud.),
+\emph{Galois structure of the new counterexample to the Jacobian conjecture:
+an explicit cubic model with $S_3$ monodromy---is this known?},
+MathOverflow question 513387, 20 July 2026,
+\url{https://mathoverflow.net/questions/513387/}.
+
+\bibitem{MOconstruction}
+Trevor (pseud.),
+\emph{A Jacobian-neutral birational construction for Keller maps, with
+noninjective examples of every generic degree $d\ge3$---is this known?},
+MathOverflow question 513390, 20 July 2026,
+\url{https://mathoverflow.net/questions/513390/}.
+
+\bibitem{Zhang}
+Z.~Zhang,
+\emph{Direct consequences of the three-dimensional counterexample to the
+Jacobian Conjecture}, expository note, 20 July 2026,
+\url{https://zzhang-iu.github.io/papers/direct-consequences-jacobian/}.
+
+\end{thebibliography}
+}
+
+\end{document}

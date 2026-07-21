@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+type: article
+title: "Arithmetic and dynamical invariants of the new three-dimensional Keller map"
+authors:
+  - family-names: Tsai
+    given-names: Edward
+version: 0.1.0
+date-released: 2026-07-20
+abstract: >-
+  We determine the rational fiber distribution of an explicit
+  three-dimensional Keller map over every finite field of odd characteristic
+  and compute exact degree-growth recurrences and first dynamical degrees for
+  two natural source-target identifications.
